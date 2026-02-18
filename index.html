@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ekkies — Pengar du inte visste att du hade</title>
+    <meta name="description" content="Runda upp dina köp automatiskt. Samla fickpengar eller investera i indexfonder — du behöver aldrig tänka på det.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+            --green:       #1C3D2E;
+            --green-mid:   #2E5E48;
+            --green-light: #EBF2EE;
+            --amber:       #B45309;
+            --amber-mid:   #D97706;
+            --amber-light: #FEF3C7;
+            --cream:       #F9F7F4;
+            --white:       #FFFFFF;
+            --text:        #1A1A1A;
+            --text-mid:    #4A4A4A;
+            --text-light:  #8A8A8A;
+            --border:      #E4E0D8;
+        }
+        html { scroll-behavior:smooth; }
+        body { font-family:'DM Sans',sans-serif; font-size:17px; line-height:1.6; color:var(--text); background:var(--white); -webkit-font-smoothing:antialiased; }
+
+        /* HEADER */
+        header { padding:1.75rem 3rem; display:flex; justify-content:space-between; align-items:center; max-width:1320px; margin:0 auto; }
+        .logo  { font-family:'DM Serif Display',serif; font-size:1.6rem; color:var(--green); letter-spacing:-0.01em; }
+        .lang-switch { display:flex; gap:0.5rem; background:var(--cream); border:1px solid var(--border); border-radius:100px; padding:0.3rem; }
+        .lang-btn { background:none; border:none; font-size:1.1rem; cursor:pointer; padding:0.3rem 0.6rem; border-radius:100px; opacity:0.4; transition:all 0.2s; }
+        .lang-btn.active { opacity:1; background:white; box-shadow:0 1px 3px rgba(0,0,0,.1); }
+
+        /* SHARED */
+        .section-label { font-size:0.8rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--green-mid); margin-bottom:1rem; }
+        .section-heading { font-family:'DM Serif Display',serif; font-size:3rem; font-weight:400; letter-spacing:-0.02em; line-height:1.15; margin-bottom:1rem; }
+        .section-sub { font-size:1.1rem; color:var(--text-mid); font-weight:300; max-width:540px; margin-bottom:3.5rem; line-height:1.75; }
+
+        /* HERO */
+        .hero { max-width:780px; margin:0 auto; padding:6rem 2rem 7rem; text-align:center; }
+        .badge { display:inline-flex; align-items:center; gap:0.5rem; background:var(--green-light); color:var(--green); padding:0.45rem 1.1rem; border-radius:100px; font-size:0.875rem; font-weight:500; margin-bottom:2.5rem; }
+        .badge-dot { width:6px; height:6px; background:var(--green); border-radius:50%; animation:pulse 2s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+        .hero h1 { font-family:'DM Serif Display',serif; font-size:4.25rem; font-weight:400; line-height:1.1; letter-spacing:-0.02em; margin-bottom:1.75rem; }
+        .hero-sub { font-size:1.2rem; color:var(--text-mid); font-weight:300; line-height:1.8; max-width:560px; margin:0 auto 3rem; }
+
+        /* FORM */
+        .form-wrap { max-width:460px; margin:0 auto; }
+        .email-form { display:flex; gap:0.6rem; margin-bottom:0.9rem; }
+        .email-input { flex:1; padding:0.95rem 1.25rem; font-size:0.95rem; font-family:'DM Sans',sans-serif; border:1.5px solid var(--border); border-radius:10px; background:var(--white); color:var(--text); transition:border-color 0.2s; }
+        .email-input::placeholder { color:var(--text-light); }
+        .email-input:focus { outline:none; border-color:var(--green-mid); }
+        .submit-btn { padding:0.95rem 1.6rem; font-size:0.95rem; font-weight:600; font-family:'DM Sans',sans-serif; color:white; background:var(--green); border:none; border-radius:10px; cursor:pointer; white-space:nowrap; transition:background 0.2s,transform 0.15s; }
+        .submit-btn:hover { background:var(--green-mid); transform:translateY(-1px); }
+        .form-note { font-size:0.825rem; color:var(--text-light); text-align:center; }
+        .success-msg { display:none; background:var(--green-light); color:var(--green); padding:0.9rem 1.25rem; border-radius:10px; font-size:0.95rem; font-weight:500; margin-bottom:1rem; text-align:center; }
+        .success-msg.show { display:block; }
+
+        /* MODES */
+        .mode-section { background:var(--cream); padding:6rem 2rem; }
+        .mode-inner { max-width:1100px; margin:0 auto; }
+        .mode-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.5rem; }
+        .mode-card { background:white; border:2px solid var(--border); border-radius:20px; padding:2.5rem; position:relative; display:flex; flex-direction:column; }
+        .mode-card.save    { border-color:var(--amber-mid); background:#FFFCF0; }
+        .mode-card.combine { border-color:var(--green); background:var(--green-light); }
+        .mode-card.invest  { border-color:var(--green-mid); background:linear-gradient(145deg, #f4faf7 0%, #ffffff 100%); }
+        .mode-icon { font-size:2.25rem; margin-bottom:1rem; display:block; }
+        .mode-pill { display:inline-block; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; padding:0.25rem 0.7rem; border-radius:100px; margin-bottom:1.25rem; }
+        .save    .mode-pill { background:var(--amber-light); color:var(--amber); }
+        .invest  .mode-pill { background:var(--green-light);  color:var(--green-mid); }
+        .combine .mode-pill { background:var(--green); color:white; }
+        .mode-card h3 { font-family:'DM Serif Display',serif; font-size:1.45rem; font-weight:400; margin-bottom:0.85rem; line-height:1.2; }
+        .mode-card .mode-body { font-size:0.88rem; color:var(--text-mid); font-weight:300; line-height:1.8; margin-bottom:1.5rem; flex:1; }
+        .mode-price { font-size:0.85rem; color:var(--text-light); font-weight:500; margin-top:auto; padding-top:1.5rem; border-top:1px solid rgba(0,0,0,0.06); }
+        .mode-price .price-amount { font-family:'DM Serif Display',serif; font-size:1.3rem; color:var(--text); }
+        .save    .mode-price, .save    .price-amount { color:var(--amber); }
+        .combine .mode-price, .combine .price-amount { color:var(--green); }
+        .invest  .mode-price, .invest  .price-amount { color:var(--green-mid); }
+        /* Split bar inside mode card */
+        .mode-split-bar { display:flex; border-radius:8px; overflow:hidden; height:8px; margin-bottom:1.25rem; gap:2px; }
+        .mode-split-pocket  { background:var(--amber-mid); border-radius:4px; }
+        .mode-split-invest  { background:var(--green-mid); border-radius:4px; flex:1; }
+
+        /* HOW IT WORKS */
+        .how { padding:6rem 2rem; }
+        .how-inner { max-width:1100px; margin:0 auto; }
+        .feed { display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:start; }
+        .feed-right { display:flex; flex-direction:column; gap:1.5rem; }
+        .feed-left  { position:sticky; top:2rem; }
+        .step-card { background:var(--cream); border:1px solid var(--border); border-radius:16px; padding:2rem; }
+        .step-num  { font-family:'DM Serif Display',serif; font-size:3.5rem; color:var(--border); line-height:1; margin-bottom:0.5rem; }
+        .step-card h3 { font-family:'DM Serif Display',serif; font-size:1.5rem; font-weight:400; margin-bottom:0.75rem; }
+        .step-card p  { font-size:0.95rem; color:var(--text-mid); font-weight:300; line-height:1.75; }
+
+        /* SIMULATOR */
+        .sim-panel { background:white; border:1px solid var(--border); border-radius:20px; overflow:hidden; }
+        .sim-header { padding:1.2rem 1.5rem; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+        .sim-title  { font-size:0.75rem; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; color:var(--text-light); }
+        .sim-roundup-selector { display:flex; gap:0.3rem; }
+        .sim-roundup-btn { background:var(--cream); border:1.5px solid transparent; border-radius:8px; padding:0.28rem 0.6rem; font-size:0.78rem; font-weight:600; cursor:pointer; color:var(--text-mid); font-family:'DM Sans',sans-serif; transition:all 0.15s; }
+        .sim-roundup-btn.active { background:var(--green-light); border-color:var(--green-mid); color:var(--green); }
+
+        .sim-purchases { padding:1.2rem 1.5rem; display:grid; grid-template-columns:repeat(3,1fr); gap:0.45rem; border-bottom:1px solid var(--border); }
+        .purchase-btn { background:var(--cream); border:1.5px solid transparent; border-radius:12px; padding:0.7rem 0.4rem; cursor:pointer; text-align:center; font-family:'DM Sans',sans-serif; transition:all 0.15s; display:flex; flex-direction:column; align-items:center; gap:0.2rem; user-select:none; }
+        .purchase-btn:hover  { border-color:var(--green-mid); background:var(--green-light); }
+        .purchase-btn.pressed { animation:btnPop 0.22s ease; border-color:var(--green-mid); background:var(--green-light); }
+        @keyframes btnPop { 0%{transform:scale(1)} 40%{transform:scale(0.9)} 100%{transform:scale(1)} }
+        .p-emoji { font-size:1.4rem; line-height:1; }
+        .p-name  { font-size:0.68rem; font-weight:500; color:var(--text-mid); }
+        .p-price { font-size:0.68rem; color:var(--text-light); }
+        .sim-feed { padding:0.7rem 1.5rem; min-height:220px; max-height:320px; overflow:hidden; display:flex; flex-direction:column; gap:0; border-bottom:1px solid var(--border); justify-content:flex-start; }
+        .sim-empty { flex:1; display:flex; align-items:center; justify-content:center; color:var(--text-light); font-size:0.82rem; font-style:italic; min-height:96px; }
+        .sim-tx { display:flex; align-items:center; gap:0.7rem; padding:0.42rem 0; border-bottom:1px solid #F3F0EC; animation:txIn 0.25s cubic-bezier(0.34,1.3,0.64,1); }
+        .sim-tx:last-child { border-bottom:none; }
+        @keyframes txIn { from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:translateY(0)} }
+        .sim-tx-icon     { font-size:1.1rem; width:26px; text-align:center; flex-shrink:0; }
+        .sim-tx-name     { flex:1; font-size:0.82rem; font-weight:500; }
+        .sim-tx-purchase { font-size:0.78rem; color:var(--text-light); margin-right:0.25rem; }
+        .sim-tx-action   { font-size:0.78rem; font-weight:700; }
+        .sim-tx-action.invest { color:var(--green-mid); }
+        .sim-tx-action.save   { color:var(--amber-mid); }
+        .sim-totals { padding:1rem 1.5rem; display:grid; grid-template-columns:repeat(3,1fr); border-bottom:1px solid var(--border); }
+        .sim-total-item { text-align:center; padding:0 0.4rem; border-right:1px solid var(--border); }
+        .sim-total-item:last-child { border-right:none; }
+        .sim-total-label { font-size:0.66rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-light); margin-bottom:0.2rem; }
+        .sim-total-value { font-family:'DM Serif Display',serif; font-size:1.3rem; color:var(--green); transition:color 0.3s; }
+        .sim-total-value.save-mode { color:var(--amber-mid); }
+        .sim-total-value.pop { animation:numPop 0.28s cubic-bezier(0.34,1.56,0.64,1); }
+        @keyframes numPop { 0%{transform:scale(1)} 50%{transform:scale(1.2)} 100%{transform:scale(1)} }
+        .sim-actions { display:flex; gap:0.5rem; padding:1rem 1.5rem; }
+        .sim-chart-btn { display:none; flex:1; padding:0.6rem 0.5rem; font-size:0.78rem; font-weight:600; font-family:'DM Sans',sans-serif; color:var(--green); background:var(--green-light); border:1.5px solid var(--green-mid); border-radius:10px; cursor:pointer; transition:all 0.2s; text-align:center; }
+        .sim-chart-btn.visible { display:block; }
+        .sim-chart-btn:hover { background:var(--green); color:white; }
+        .sim-reset-btn { flex:1; padding:0.6rem; font-size:0.78rem; font-weight:500; font-family:'DM Sans',sans-serif; color:var(--text-light); background:transparent; border:1.5px solid var(--border); border-radius:10px; cursor:pointer; transition:all 0.15s; }
+        .sim-reset-btn:hover { border-color:var(--text-light); color:var(--text); }
+
+        /* GROWTH CHART */
+        .growth-section { padding:6rem 2rem; }
+        .growth-inner   { max-width:1100px; margin:0 auto; }
+        .growth-controls { margin-bottom:2rem; }
+        .growth-control-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; font-size:0.9rem; color:var(--text-mid); flex-wrap:wrap; gap:0.5rem; }
+        .growth-control-row strong { font-family:'DM Serif Display',serif; font-size:1.3rem; color:var(--green); }
+        .sim-badge { font-size:0.72rem; font-weight:600; color:var(--green-mid); background:var(--green-light); padding:0.2rem 0.65rem; border-radius:100px; display:none; }
+        .sim-badge.visible { display:inline; }
+        .growth-slider { width:100%; -webkit-appearance:none; height:4px; background:var(--border); border-radius:2px; outline:none; cursor:pointer; margin-bottom:0.5rem; }
+        .growth-slider::-webkit-slider-thumb { -webkit-appearance:none; width:22px; height:22px; background:var(--green); border-radius:50%; cursor:pointer; transition:transform 0.15s; box-shadow:0 2px 8px rgba(28,61,46,0.25); }
+        .growth-slider::-webkit-slider-thumb:hover { transform:scale(1.15); }
+        .growth-slider-labels { display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-light); }
+        .chart-wrap { position:relative; }
+        #growthChart { width:100%; height:auto; display:block; cursor:crosshair; touch-action:none; }
+        .chart-x-labels { display:flex; justify-content:space-between; padding:0 4px; margin-top:0.4rem; margin-bottom:1.5rem; }
+        .chart-x-labels span { font-size:0.78rem; color:var(--text-light); font-weight:500; }
+        /* Tooltip absolutely positioned inside chart-wrap */
+        .chart-tip { position:absolute; top:0; left:0; background:var(--green); color:white; padding:0.6rem 0.9rem; border-radius:10px; font-size:0.78rem; line-height:1.7; pointer-events:none; opacity:0; transition:opacity 0.1s; white-space:nowrap; z-index:20; }
+        .chart-tip.on { opacity:1; }
+        .chart-tip b { display:block; font-size:0.68rem; opacity:0.6; font-weight:500; }
+        .tip-i { color:#86EFAC; font-weight:700; }
+        .tip-s { color:rgba(255,255,255,0.55); }
+        .chart-legend { display:flex; gap:2rem; justify-content:center; margin-bottom:2.5rem; flex-wrap:wrap; }
+        .legend-item  { display:flex; align-items:center; gap:0.6rem; font-size:0.875rem; color:var(--text-mid); }
+        .legend-line  { display:inline-block; width:28px; height:3px; border-radius:2px; }
+        .l-vol     { background:var(--green); }
+        .l-index   { display:inline-block; width:28px; height:3px; background:none; border-top:3px dashed rgba(46,94,72,0.5); }
+        .l-savings { background:#CACACA; }
+        .callouts { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; margin-bottom:1.5rem; }
+        .callout { background:var(--cream); border:1px solid var(--border); border-radius:14px; padding:1.5rem 1.25rem; text-align:center; }
+        .disclaimer { font-size:0.75rem; color:var(--text-light); font-style:italic; text-align:center; line-height:1.65; }
+
+        /* PHONE WIDGET SECTION */
+        .widget-section { background:var(--cream); padding:6rem 2rem; }
+        .widget-inner   { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+        .widget-copy { max-width:480px; }
+        .widget-copy .section-sub { margin-bottom:0; }
+        .phone-frame {
+            width:280px; margin:0 auto;
+            background:#1a1a1a; border-radius:42px; padding:12px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.18), 0 10px 30px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.08);
+            position:relative;
+        }
+        .phone-notch {
+            width:90px; height:26px; background:#1a1a1a; border-radius:0 0 18px 18px;
+            margin:0 auto 10px; position:relative; z-index:2;
+        }
+        .phone-screen {
+            background:#0f0f0f; border-radius:32px; overflow:hidden; padding:0 0 20px;
+        }
+        .phone-status {
+            display:flex; justify-content:space-between; align-items:center;
+            padding:8px 20px 4px; font-size:0.68rem; color:rgba(255,255,255,0.5);
+            font-weight:500; letter-spacing:0.02em;
+        }
+        .phone-time { font-size:0.75rem; font-weight:600; color:white; }
+        .widget-card {
+            margin:8px 14px 0; background:linear-gradient(135deg, #1C3D2E 0%, #2E5E48 100%);
+            border-radius:22px; padding:20px 20px 18px; position:relative; overflow:hidden;
+        }
+        .widget-card::before {
+            content:''; position:absolute; top:-30px; right:-20px;
+            width:100px; height:100px; background:rgba(255,255,255,0.04);
+            border-radius:50%;
+        }
+        .widget-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px; }
+        .widget-app    { font-size:0.62rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.75); }
+        .widget-app-icon { width:22px; height:22px; background:rgba(255,255,255,0.15); border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; }
+        .widget-spent-label { font-size:0.6rem; color:rgba(255,255,255,0.75); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:2px; }
+        .widget-spent-val   { font-family:'DM Serif Display',serif; font-size:1.9rem; color:white; line-height:1; margin-bottom:14px; }
+        .widget-divider     { height:1px; background:rgba(255,255,255,0.15); margin-bottom:12px; }
+        .widget-payday-row  { display:flex; justify-content:space-between; align-items:flex-end; }
+        .widget-payday-left { }
+        .widget-payday-label { font-size:0.6rem; color:rgba(255,255,255,0.75); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:2px; }
+        .widget-payday-val   { font-family:'DM Serif Display',serif; font-size:1.2rem; color:white; line-height:1; }
+        .widget-days-pill {
+            background:rgba(255,255,255,0.15); border-radius:20px; padding:5px 10px;
+            text-align:center;
+        }
+        .widget-days-num  { font-family:'DM Serif Display',serif; font-size:1.1rem; color:white; line-height:1; }
+        .widget-days-lbl  { font-size:0.56rem; color:rgba(255,255,255,0.75); letter-spacing:0.04em; text-transform:uppercase; }
+        .widget-progress-bar {
+            margin:12px 14px 0; background:rgba(255,255,255,0.12); border-radius:4px; height:4px; overflow:hidden;
+        }
+        .widget-progress-fill {
+            height:100%; border-radius:4px;
+            background:linear-gradient(90deg, var(--amber-mid), var(--amber));
+            transition: width 1s ease;
+        }
+        .widget-progress-labels {
+            display:flex; justify-content:space-between; margin:6px 14px 0;
+            font-size:0.58rem; color:rgba(255,255,255,0.55);
+        }
+        .widget-ekkies-card {
+            margin:10px 14px 0; background:var(--amber-light);
+            border-radius:18px; padding:14px 16px; display:flex; justify-content:space-between; align-items:center;
+        }
+        .wec-label { font-size:0.6rem; font-weight:600; color:var(--amber); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:2px; }
+        .wec-val   { font-family:'DM Serif Display',serif; font-size:1.1rem; color:var(--amber); line-height:1; }
+        .wec-icon  { font-size:1.3rem; }
+
+        @media (max-width:900px) {
+            .widget-inner { grid-template-columns:1fr; gap:3rem; }
+            .widget-copy { max-width:100%; }
+        }
+
+        /* CHART REDESIGN — callouts as clean stat strip */
+        .chart-stats { display:flex; gap:0; margin-bottom:2rem; border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+        .chart-stat  { flex:1; padding:1.2rem 1.25rem; text-align:center; background:white; border-right:1px solid var(--border); }
+        .chart-stat:last-child { border-right:none; }
+        .chart-stat-hero { background:var(--green); }
+        .chart-stat-lbl  { font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color:var(--text-light); margin-bottom:0.35rem; }
+        .chart-stat-hero .chart-stat-lbl { color:rgba(255,255,255,0.55); }
+        .chart-stat-val  { font-family:'DM Serif Display',serif; font-size:1.65rem; color:var(--green); line-height:1; }
+        .chart-stat-hero .chart-stat-val { color:white; }
+        .chart-stat-sav  .chart-stat-val { color:var(--amber); }
+        .chart-stat-sub  { font-size:0.7rem; color:var(--text-light); margin-top:0.2rem; }
+        .chart-stat-hero .chart-stat-sub { color:rgba(255,255,255,0.45); }
+        .faq-section { background:var(--cream); padding:6rem 2rem; }
+        .faq-inner { max-width:760px; margin:0 auto; }
+        .faq-list  { margin-top:4rem; }
+        .faq-item  { border-bottom:1px solid var(--border); }
+        .faq-q { padding:1.5rem 0; display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-weight:500; font-size:1rem; gap:1rem; }
+        .faq-q:hover { color:var(--green); }
+        .faq-icon { color:var(--text-light); font-size:1.4rem; font-weight:300; flex-shrink:0; transition:transform 0.3s; line-height:1; }
+        .faq-item.active .faq-icon { transform:rotate(45deg); }
+        .faq-a { max-height:0; overflow:hidden; transition:max-height 0.35s ease, padding 0.2s; color:var(--text-mid); font-weight:300; font-size:0.95rem; line-height:1.8; }
+        .faq-item.active .faq-a { max-height:300px; padding-bottom:1.5rem; }
+
+        /* CTA */
+        .cta-section { background:var(--green); padding:7rem 2rem; text-align:center; }
+        .cta-section .section-label   { color:rgba(255,255,255,0.5); }
+        .cta-section .section-heading { color:white; margin-bottom:1rem; }
+        .cta-section .section-sub     { color:rgba(255,255,255,0.65); margin:0 auto 3rem; }
+        .cta-section .email-form      { max-width:460px; margin:0 auto 0.9rem; }
+        .cta-section .email-input     { background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.2); color:white; }
+        .cta-section .email-input::placeholder { color:rgba(255,255,255,0.4); }
+        .cta-section .email-input:focus        { border-color:rgba(255,255,255,0.6); }
+        .cta-section .submit-btn       { background:white; color:var(--green); }
+        .cta-section .submit-btn:hover { background:var(--cream); }
+        .cta-section .form-note        { color:rgba(255,255,255,0.4); }
+
+        /* FOOTER */
+        footer { background:var(--green); border-top:1px solid rgba(255,255,255,0.08); padding:2.5rem 3rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+        .footer-logo { font-family:'DM Serif Display',serif; font-size:1.2rem; color:rgba(255,255,255,0.9); }
+        .footer-meta { font-size:0.8rem; color:rgba(255,255,255,0.4); text-align:right; line-height:1.6; }
+        .footer-meta a { color:rgba(255,255,255,0.6); text-decoration:none; transition:color 0.2s; }
+        .footer-meta a:hover { color:white; }
+
+        /* HERO ATMOSPHERE */
+        .hero-bg {
+            position:fixed; inset:0; pointer-events:none; z-index:-1;
+            background: radial-gradient(ellipse 80% 60% at 50% -10%, #d9eee3 0%, transparent 65%),
+                        radial-gradient(ellipse 50% 40% at 80% 50%, #f0f8f3 0%, transparent 60%);
+        }
+        .hero-float {
+            position:absolute; top:0; left:0; width:100%; height:100%;
+            pointer-events:none; overflow:hidden; z-index:0;
+        }
+        .hero-float span {
+            position:absolute; font-family:'DM Serif Display',serif;
+            color:var(--green); opacity:0; animation:floatUp 12s ease-in infinite;
+        }
+        @keyframes floatUp {
+            0%   { opacity:0; transform:translateY(0) scale(1); }
+            15%  { opacity:0.07; }
+            85%  { opacity:0.04; }
+            100% { opacity:0; transform:translateY(-120px) scale(1.1); }
+        }
+        .hero { position:relative; }
+        .hero > *:not(.hero-float) { position:relative; z-index:1; }
+
+        /* STICKY HEADER */
+        header {
+            position:sticky; top:0; z-index:100;
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+        header.scrolled {
+            background:rgba(255,255,255,0.88);
+            backdrop-filter:blur(12px);
+            -webkit-backdrop-filter:blur(12px);
+            box-shadow:0 1px 0 var(--border);
+        }
+
+        /* SCROLL ANIMATIONS */
+        .reveal {
+            opacity:0;
+            transform:translateY(22px);
+            transition:opacity 0.65s ease, transform 0.65s ease;
+        }
+        .reveal.visible {
+            opacity:1;
+            transform:translateY(0);
+        }
+        .reveal-delay-1 { transition-delay:0.08s; }
+        .reveal-delay-2 { transition-delay:0.18s; }
+        .reveal-delay-3 { transition-delay:0.28s; }
+
+        /* RESPONSIVE */
+        @media (max-width:900px) {
+            .feed,.callouts { grid-template-columns:1fr; }
+            .mode-grid { grid-template-columns:1fr 1fr 1fr; }
+            .feed-left { position:static; order:2; }
+            .feed-right { order:1; }
+            header { padding:1.5rem; }
+            .hero h1 { font-size:3rem; }
+            .section-heading { font-size:2.3rem; }
+            footer { flex-direction:column; text-align:center; padding:2rem 1.5rem; }
+            .footer-meta { text-align:center; }
+        }
+        @media (max-width:700px) {
+            .mode-grid { grid-template-columns:1fr; }
+        }
+        @media (max-width:580px) {
+            .hero h1   { font-size:2.4rem; }
+            .email-form { flex-direction:column; }
+            .hero      { padding:4rem 1.5rem 5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="hero-bg"></div>
+
+<header id="siteHeader">
+    <div class="logo">Ekkies</div>
+    <div class="lang-switch">
+        <button class="lang-btn active" data-lang="sv">🇸🇪</button>
+        <button class="lang-btn"        data-lang="en">🇬🇧</button>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-float" id="heroFloat"></div>
+    <div class="badge">
+        <span class="badge-dot"></span>
+        <span id="waitlistBadge" data-sv="Laddar..." data-en="Loading...">Laddar...</span>
+    </div>
+    <h1 data-sv="Pengar du inte visste att du hade" data-en="Money you didn't know you had">
+        Pengar du inte visste att du hade
+    </h1>
+    <p class="hero-sub"
+        data-sv="Varje gång du betalar för något gör Ekkies en liten avrundning uppåt. De kronorna du knappt märker av samlar vi ihop åt dig, tyst och automatiskt."
+        data-en="Every time you pay for something, Ekkies rounds up a little. The few kronor you barely notice, we collect those for you, quietly and automatically.">
+        Varje gång du betalar för något gör Ekkies en liten avrundning uppåt. De kronorna du knappt märker av samlar vi ihop åt dig, tyst och automatiskt.
+    </p>
+    <div class="form-wrap">
+        <div class="success-msg" id="successMsg">
+            <span data-sv="✓ Tack! Vi hör av oss snart." data-en="✓ Thank you! We'll be in touch soon.">✓ Tack! Vi hör av oss snart.</span>
+        </div>
+        <form class="email-form" action="https://formspree.io/f/meelkodd" method="POST">
+            <input type="email" name="email" class="email-input"
+                placeholder="din@email.se"
+                data-placeholder-sv="din@email.se"
+                data-placeholder-en="your@email.com" required>
+            <button type="submit" class="submit-btn" data-sv="Kom med tidigt" data-en="Get early access">Kom med tidigt</button>
+        </form>
+        <p class="form-note" data-sv="Ingen spam. Bara uppdateringar." data-en="No spam. Updates only.">Ingen spam. Bara uppdateringar.</p>
+    </div>
+</section>
+
+<!-- MODES -->
+<section class="mode-section">
+    <div class="mode-inner">
+        <p class="section-label reveal" data-sv="Vad händer med pengarna" data-en="What happens to the money">Vad händer med pengarna</p>
+        <h2 class="section-heading reveal reveal-delay-1" data-sv="Pengarna samlas. Du väljer vad de gör." data-en="Small change, your call.">Pengarna samlas. Du väljer vad de gör.</h2>
+        <p class="section-sub reveal reveal-delay-2"
+            data-sv="Tre lägen. Inget av dem kräver att du tänker på det igen."
+            data-en="Three modes. None of them require you to think about it again.">
+            Tre lägen. Inget av dem kräver att du tänker på det igen.
+        </p>
+        <div class="mode-grid">
+            <!-- SAVE -->
+            <div class="mode-card save">
+                <span class="mode-icon">🪙</span>
+                <div class="mode-pill" data-sv="Fickpengar" data-en="Pocket Change">Fickpengar</div>
+                <h3 data-sv="Pengar som dyker upp" data-en="Money that just appears">Pengar som dyker upp</h3>
+                <p class="mode-body"
+                    data-sv="Du vet känslan av att hitta en tvåhundralapp i en gammal jacka. Den lättnaden, det lilla leendet. Det är den känslan vi försöker återskapa — varje gång du öppnar appen och ser att det faktiskt samlats ihop något, utan att du behövde tänka på det."
+                    data-en="You know the feeling of finding a two-hundred-kronor note in an old jacket. That small relief, that little smile. That's the feeling we're trying to recreate — every time you open the app and see that something has quietly built up, without you having to think about it.">
+                    Du vet känslan av att hitta en tvåhundralapp i en gammal jacka. Den lättnaden, det lilla leendet. Det är den känslan vi försöker återskapa — varje gång du öppnar appen och ser att det faktiskt samlats ihop något, utan att du behövde tänka på det.
+                </p>
+                <div class="mode-price">
+                    <span class="price-amount">9 kr</span>
+                    <span data-sv="/månad" data-en="/month">/månad</span>
+                </div>
+            </div>
+            <!-- COMBINE -->
+            <div class="mode-card combine">
+                <span class="mode-icon">⚖️</span>
+                <div class="mode-pill" data-sv="Kombinera" data-en="Combine">Kombinera</div>
+                <h3 data-sv="Lite nu. Mer sen." data-en="Some now. More later.">Lite nu. Mer sen.</h3>
+                <div class="mode-split-bar">
+                    <div class="mode-split-pocket" style="width:37.5%"></div>
+                    <div class="mode-split-invest"></div>
+                </div>
+                <p class="mode-body"
+                    data-sv="En del av det som samlas betalas tillbaka till dig varje månad som fickpengar. Resten investeras tyst i en global indexfond. Du märker inte av det förrän du plötsligt har en hel del på båda ställena."
+                    data-en="Part of what pools up comes back to you every month as pocket change. The rest is quietly invested in a global index fund. You won't notice it until you suddenly have quite a bit in both places.">
+                    En del av det som samlas betalas tillbaka till dig varje månad som fickpengar. Resten investeras tyst i en global indexfond. Du märker inte av det förrän du plötsligt har en hel del på båda ställena.
+                </p>
+                <div class="mode-price">
+                    <span class="price-amount">29 kr</span>
+                    <span data-sv="/månad" data-en="/month">/månad</span>
+                </div>
+            </div>
+            <!-- INVEST -->
+            <div class="mode-card invest">
+                <span class="mode-icon">📈</span>
+                <div class="mode-pill" data-sv="Investering" data-en="Investment">Investering</div>
+                <h3 data-sv="Bara siffror som sakta stiger" data-en="Just numbers quietly climbing">Bara siffror som sakta stiger</h3>
+                <p class="mode-body"
+                    data-sv="Varje avrundning går direkt in i en global indexfond. Ingenting att följa upp, ingenting att hålla koll på. Ränta på ränta gör jobbet och om tio år undrar du varför du inte startade tidigare."
+                    data-en="Every round-up goes straight into a global index fund. Nothing to follow up, nothing to keep track of. Compound interest does the work and in ten years you'll wonder why you didn't start sooner.">
+                    Varje avrundning går direkt in i en global indexfond. Ingenting att följa upp, ingenting att hålla koll på. Ränta på ränta gör jobbet och om tio år undrar du varför du inte startade tidigare.
+                </p>
+                <div class="mode-price">
+                    <span class="price-amount">29 kr</span>
+                    <span data-sv="/månad" data-en="/month">/månad</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+    <div class="how-inner">
+        <p class="section-label reveal" data-sv="Hur det fungerar" data-en="How it works">Hur det fungerar</p>
+        <h2 class="section-heading reveal reveal-delay-1" data-sv="Tre steg. Sedan glömmer du bort det." data-en="Three steps. Then you forget about it.">Tre steg. Sedan glömmer du bort det.</h2>
+        <p class="section-sub reveal reveal-delay-2"
+            data-sv="Och det är precis meningen. Klicka i simulatorn för att se hur din dag ser ut."
+            data-en="And that's exactly the point. Click in the simulator to see what your day looks like.">
+            Och det är precis meningen. Klicka i simulatorn för att se hur din dag ser ut.
+        </p>
+        <div class="feed">
+            <div class="feed-right">
+                <div class="step-card">
+                    <div class="step-num">01</div>
+                    <h3 data-sv="Koppla ditt kort" data-en="Connect your card">Koppla ditt kort</h3>
+                    <p data-sv="Anslut säkert via öppen bankstandard (PSD2). Det tar under en minut och kräver inga kontouppgifter." data-en="Connect securely via open banking standard (PSD2). It takes under a minute and requires no account details.">
+                        Anslut säkert via öppen bankstandard (PSD2). Det tar under en minut och kräver inga kontouppgifter.
+                    </p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">02</div>
+                    <h3 data-sv="Välj vad pengarna ska göra" data-en="Choose what the money does">Välj vad pengarna ska göra</h3>
+                    <p data-sv="Fickpengar eller investering. Välj det som känns rätt just nu. Du kan byta när som helst med ett klick och det kostar ingenting att prova." data-en="Pocket money or investment. Choose what feels right for now. Switch any time with one click and it costs nothing to try.">
+                        Fickpengar eller investering. Välj det som känns rätt just nu. Du kan byta när som helst med ett klick och det kostar ingenting att prova.
+                    </p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">03</div>
+                    <h3 data-sv="Lev ditt liv" data-en="Live your life">Lev ditt liv</h3>
+                    <p data-sv="Det är allt. Varje köp du gör framöver skapar ett litet överskott du aldrig märkte av. Tills du öppnar appen och ser hur mycket som faktiskt samlats." data-en="That's it. Every purchase you make from now on creates a small surplus you never noticed. Until you open the app and see how much has actually accumulated.">
+                        Det är allt. Varje köp du gör framöver skapar ett litet överskott du aldrig märkte av. Tills du öppnar appen och ser hur mycket som faktiskt samlats.
+                    </p>
+                </div>
+            </div>
+            <!-- SIMULATOR -->
+            <div class="feed-left">
+                <div class="sim-panel">
+                    <div class="sim-header">
+                        <span class="sim-title" data-sv="Din dag" data-en="Your day">Din dag</span>
+                        <div class="sim-roundup-selector">
+                            <button class="sim-roundup-btn" data-amount="5">5 kr</button>
+                            <button class="sim-roundup-btn active" data-amount="10">10 kr</button>
+                            <button class="sim-roundup-btn" data-amount="50">50 kr</button>
+                        </div>
+                    </div>
+                    <div class="sim-purchases">
+                        <button class="purchase-btn" data-emoji="☕" data-name-sv="Kaffe"  data-name-en="Coffee" data-price="43">
+                            <span class="p-emoji">☕</span><span class="p-name" data-sv="Kaffe" data-en="Coffee">Kaffe</span><span class="p-price">43 kr</span>
+                        </button>
+                        <button class="purchase-btn" data-emoji="🛒" data-name-sv="ICA" data-name-en="ICA" data-price="243">
+                            <span class="p-emoji">🛒</span><span class="p-name">ICA</span><span class="p-price">243 kr</span>
+                        </button>
+                        <button class="purchase-btn" data-emoji="🚇" data-name-sv="SL" data-name-en="SL" data-price="43">
+                            <span class="p-emoji">🚇</span><span class="p-name">SL</span><span class="p-price">43 kr</span>
+                        </button>
+                        <button class="purchase-btn" data-emoji="🍕" data-name-sv="Lunch" data-name-en="Lunch" data-price="134">
+                            <span class="p-emoji">🍕</span><span class="p-name" data-sv="Lunch" data-en="Lunch">Lunch</span><span class="p-price">134 kr</span>
+                        </button>
+                        <button class="purchase-btn" data-emoji="🍺" data-name-sv="Bar" data-name-en="Bar" data-price="84">
+                            <span class="p-emoji">🍺</span><span class="p-name" data-sv="Bar" data-en="Bar">Bar</span><span class="p-price">84 kr</span>
+                        </button>
+                        <button class="purchase-btn" data-emoji="💊" data-name-sv="Apotek" data-name-en="Pharmacy" data-price="267">
+                            <span class="p-emoji">💊</span><span class="p-name" data-sv="Apotek" data-en="Pharmacy">Apotek</span><span class="p-price">267 kr</span>
+                        </button>
+                    </div>
+                    <div class="sim-feed" id="simFeed">
+                        <div class="sim-empty" id="simEmpty"
+                            data-sv="Tryck på ett köp för att se magin"
+                            data-en="Tap a purchase to see the magic">
+                            Tryck på ett köp för att se magin
+                        </div>
+                    </div>
+                    <div class="sim-totals">
+                        <div class="sim-total-item">
+                            <div class="sim-total-label" data-sv="Idag"      data-en="Today">Idag</div>
+                            <div class="sim-total-value" id="simToday">0 kr</div>
+                        </div>
+                        <div class="sim-total-item">
+                            <div class="sim-total-label" data-sv="Per månad" data-en="Per month">Per månad</div>
+                            <div class="sim-total-value" id="simMonth">0 kr</div>
+                        </div>
+                        <div class="sim-total-item">
+                            <div class="sim-total-label" data-sv="Per år"    data-en="Per year">Per år</div>
+                            <div class="sim-total-value" id="simYear">0 kr</div>
+                        </div>
+                    </div>
+                    <div class="sim-actions">
+                        <button class="sim-chart-btn" id="simChartBtn"
+                            data-sv="📊 Visa i tillväxtgrafen →"
+                            data-en="📊 Show in growth chart →">
+                            📊 Visa i tillväxtgrafen →
+                        </button>
+                        <button class="sim-reset-btn" id="simResetBtn"
+                            data-sv="↺ Börja om" data-en="↺ Reset">
+                            ↺ Börja om
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- GROWTH CHART -->
+<section class="growth-section">
+    <div class="growth-inner">
+        <p class="section-label reveal" data-sv="Ränta på ränta" data-en="Compound interest">Ränta på ränta</p>
+        <h2 class="section-heading reveal reveal-delay-1" data-sv="Du sätter in det lilla. Räntan gör resten." data-en="You put in the small stuff. Compounding does the rest.">Du sätter in det lilla. Räntan gör resten.</h2>
+        <p class="section-sub reveal reveal-delay-2"
+            data-sv="Reglaget visar vad som händer om du sparar det här beloppet varje månad. Den gröna ytan är vad räntan lägger till — gratis."
+            data-en="The slider shows what happens if you save this amount every month. The green area is what compound interest adds — for free.">
+            Reglaget visar vad som händer om du sparar det här beloppet varje månad. Den gröna ytan är vad räntan lägger till — gratis.
+        </p>
+        <div class="growth-controls">
+            <div class="growth-control-row">
+                <span style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+                    <span data-sv="Totalt per månad:" data-en="Total per month:">Totalt per månad:</span>
+                    <span class="sim-badge" id="simBadge"
+                        data-sv="↑ från din simulator" data-en="↑ from your simulator">↑ från din simulator</span>
+                </span>
+                <strong id="sliderVal">800 kr</strong>
+            </div>
+            <input type="range" id="monthlySlider" min="100" max="2000" value="800" step="50" class="growth-slider">
+            <div class="growth-slider-labels"><span>100 kr</span><span>2 000 kr</span></div>
+        </div>
+        <div class="chart-wrap" id="chartWrap">
+            <svg id="growthChart" viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <g id="chartGrid"></g>
+                <path id="pathArea"   fill="rgba(28,61,46,0.09)" stroke="none"/>
+                <path id="pathContrib" fill="rgba(217,119,6,0.12)" stroke="none"/>
+                <path id="pathContribLine" fill="none" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.6"/>
+                <path id="pathIdx"    fill="none" stroke="#1C3D2E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <g    id="chartDots"></g>
+                <line id="cLine" x1="0" y1="0" x2="0" y2="284" stroke="#1C3D2E" stroke-width="1" stroke-dasharray="3 3" opacity="0" pointer-events="none"/>
+                <circle id="cDotI" r="5" fill="white" stroke="#1C3D2E" stroke-width="2" opacity="0" pointer-events="none"/>
+                <circle id="cDotC" r="4" fill="white" stroke="#D97706" stroke-width="2" opacity="0" pointer-events="none"/>
+            </svg>
+            <div class="chart-tip" id="chartTip"></div>
+        </div>
+        <div class="chart-x-labels">
+            <span data-sv="År 1"  data-en="Year 1">År 1</span>
+            <span data-sv="År 3"  data-en="Year 3">År 3</span>
+            <span data-sv="År 5"  data-en="Year 5">År 5</span>
+            <span data-sv="År 10" data-en="Year 10">År 10</span>
+        </div>
+        <div class="chart-legend">
+            <div class="legend-item">
+                <span class="legend-line" style="background:#1C3D2E"></span>
+                <span data-sv="Indexfond (~7%/år)" data-en="Index fund (~7%/yr)">Indexfond (~7%/år)</span>
+            </div>
+            <div class="legend-item">
+                <span style="display:inline-block;width:28px;height:10px;background:rgba(28,61,46,0.12);border-radius:2px;vertical-align:middle"></span>
+                <span data-sv="Räntevinst" data-en="Compound gain">Räntevinst</span>
+            </div>
+            <div class="legend-item">
+                <span style="display:inline-block;width:28px;height:10px;background:rgba(217,119,6,0.15);border-radius:2px;vertical-align:middle"></span>
+                <span data-sv="Dina insättningar" data-en="Your contributions">Dina insättningar</span>
+            </div>
+        </div>
+        <div class="chart-stats">
+            <div class="chart-stat">
+                <div class="chart-stat-lbl" data-sv="Du sätter in (10 år)" data-en="You put in (10 yrs)">Du sätter in (10 år)</div>
+                <div class="chart-stat-val" id="cContrib" style="color:var(--amber)"></div>
+                <div class="chart-stat-sub" data-sv="totalt i avrundningar" data-en="total in round-ups">totalt i avrundningar</div>
+            </div>
+            <div class="chart-stat chart-stat-hero">
+                <div class="chart-stat-lbl" data-sv="Värde efter 10 år" data-en="Value after 10 yrs">Värde efter 10 år</div>
+                <div class="chart-stat-val" id="c10"></div>
+                <div class="chart-stat-sub" data-sv="med indexfond ~7%/år" data-en="with index fund ~7%/yr">med indexfond ~7%/år</div>
+            </div>
+            <div class="chart-stat">
+                <div class="chart-stat-lbl" data-sv="Räntan bidrar med" data-en="Compounding adds">Räntan bidrar med</div>
+                <div class="chart-stat-val" id="cGain" style="color:var(--green-mid)"></div>
+                <div class="chart-stat-sub" data-sv="som du aldrig betalade in" data-en="that you never put in">som du aldrig betalade in</div>
+            </div>
+        </div>
+        <p class="disclaimer"
+            data-sv="* Historisk avkastning är ingen garanti för framtida avkastning. ~7%/år baserat på globalt index de senaste 30 åren. Illustrativt syfte."
+            data-en="* Past performance is no guarantee of future results. ~7%/yr based on global index over the past 30 years. For illustrative purposes.">
+            * Historisk avkastning är ingen garanti för framtida avkastning. ~7%/år baserat på globalt index de senaste 30 åren. Illustrativt syfte.
+        </p>
+    </div>
+</section>
+
+<!-- PHONE WIDGET -->
+<section class="widget-section">
+    <div class="widget-inner">
+        <div class="widget-copy">
+            <p class="section-label reveal" data-sv="Alltid i fickan" data-en="Always in your pocket">Alltid i fickan</p>
+            <h2 class="section-heading reveal reveal-delay-1" data-sv="Din dag. Dina pengar. På en blick." data-en="Your day. Your money. At a glance.">Din dag. Dina pengar. På en blick.</h2>
+            <p class="section-sub reveal reveal-delay-2"
+                data-sv="Widgeten visar vad du spenderat idag och hur mycket du kan lägga på tills lönen kommer den 25:e. Inga uträkningar. Bara lugn."
+                data-en="The widget shows what you've spent today and how much you can still spend until payday on the 25th. No calculations. Just clarity.">
+                Widgeten visar vad du spenderat idag och hur mycket du kan lägga på tills lönen kommer den 25:e. Inga uträkningar. Bara lugn.
+            </p>
+        </div>
+        <div class="reveal reveal-delay-1">
+            <div class="phone-frame">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    <div class="phone-status">
+                        <span class="phone-time" id="phoneTime">09:41</span>
+                        <span>●●● 5G 🔋</span>
+                    </div>
+                    <div class="widget-card">
+                        <div class="widget-header">
+                            <div class="widget-app" data-sv="Ekkies · Idag" data-en="Ekkies · Today">Ekkies · Idag</div>
+                            <div class="widget-app-icon">🪙</div>
+                        </div>
+                        <div class="widget-spent-label" data-sv="Spenderat idag" data-en="Spent today">Spenderat idag</div>
+                        <div class="widget-spent-val" id="widgetSpent">347 kr</div>
+                        <div class="widget-divider"></div>
+                        <div class="widget-payday-row">
+                            <div class="widget-payday-left">
+                                <div class="widget-payday-label" data-sv="Kvar till lön" data-en="Until payday">Kvar till lön</div>
+                                <div class="widget-payday-val" id="widgetRemaining">4 613 kr</div>
+                            </div>
+                            <div class="widget-days-pill">
+                                <div class="widget-days-num" id="widgetDays">7</div>
+                                <div class="widget-days-lbl" data-sv="dagar" data-en="days">dagar</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="widget-progress-bar">
+                        <div class="widget-progress-fill" id="widgetProgress" style="width:32%"></div>
+                    </div>
+                    <div class="widget-progress-labels">
+                        <span data-sv="Löndag 25:e" data-en="Payday 25th">Löndag 25:e</span>
+                        <span id="widgetPaydayDate">25 feb</span>
+                    </div>
+                    <div class="widget-ekkies-card">
+                        <div>
+                            <div class="wec-label" data-sv="Avrundningar idag" data-en="Round-ups today">Avrundningar idag</div>
+                            <div class="wec-val" id="widgetRoundup">+31 kr</div>
+                        </div>
+                        <div class="wec-icon">✦</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+    <div class="faq-inner">
+        <p class="section-label" data-sv="Frågor och svar"  data-en="Questions & answers">Frågor och svar</p>
+        <h2 class="section-heading" data-sv="Undrar du något?" data-en="Got questions?">Undrar du något?</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <div class="faq-q"><span data-sv="Vad kostar Ekkies?" data-en="What does Ekkies cost?">Vad kostar Ekkies?</span><span class="faq-icon">+</span></div>
+                <div class="faq-a"><span data-sv="Fickpengar kostar 9 kr/månad. Investering och Kombinera kostar 29 kr/månad. Inga dolda avgifter, ingen bindningstid och du kan avsluta när du vill." data-en="Pocket Change costs 9 kr/month. Investment and Combine cost 29 kr/month. No hidden fees, no lock-in, and you can cancel whenever you want.">Fickpengar kostar 9 kr/månad. Investering och Kombinera kostar 29 kr/månad. Inga dolda avgifter, ingen bindningstid och du kan avsluta när du vill.</span></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q"><span data-sv="Kan jag byta mellan lägena?" data-en="Can I switch between modes?">Kan jag byta mellan lägena?</span><span class="faq-icon">+</span></div>
+                <div class="faq-a"><span data-sv="Ja, när som helst. Börja med fickpengar om du vill testa utan risk, och uppgradera till investering när du känner dig redo. Det tar ett klick." data-en="Yes, at any time. Start with pocket money to try risk-free, and upgrade to investing when you feel ready. It takes one click.">Ja, när som helst. Börja med fickpengar om du vill testa utan risk, och uppgradera till investering när du känner dig redo. Det tar ett klick.</span></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q"><span data-sv="Hur tar jag ut mina fickpengar?" data-en="How do I withdraw my pocket money?">Hur tar jag ut mina fickpengar?</span><span class="faq-icon">+</span></div>
+                <div class="faq-a"><span data-sv="Du tar ut direkt till ditt konto när du vill, eller ställer in en automatisk månadsåterbetalning. Pengarna är alltid tillgängliga utan låsning och utan minsta belopp." data-en="Withdraw directly to your account whenever you want, or set up an automatic monthly payout. The money is always accessible with no lock-in and no minimum amount.">Du tar ut direkt till ditt konto när du vill, eller ställer in en automatisk månadsåterbetalning. Pengarna är alltid tillgängliga utan låsning och utan minsta belopp.</span></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q"><span data-sv="Är det verkligen säkert?" data-en="Is it really safe?">Är det verkligen säkert?</span><span class="faq-icon">+</span></div>
+                <div class="faq-a"><span data-sv="Ja. Vi kopplar till din bank via PSD2, samma öppna bankstandard som alla EU-banker använder. Vi ser aldrig ditt lösenord eller dina kontouppgifter. Dina investeringar hanteras av licensierade finanspartners." data-en="Yes. We connect to your bank via PSD2, the same open banking standard all EU banks use. We never see your password or account credentials. Your investments are managed by licensed financial partners.">Ja. Vi kopplar till din bank via PSD2, samma öppna bankstandard som alla EU-banker använder. Vi ser aldrig ditt lösenord eller dina kontouppgifter. Dina investeringar hanteras av licensierade finanspartners.</span></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-q"><span data-sv="När lanserar ni?" data-en="When do you launch?">När lanserar ni?</span><span class="faq-icon">+</span></div>
+                <div class="faq-a"><span data-sv="Vi siktar på beta under våren 2026. Skriv upp dig på väntelistan så är du bland de första att få tillgång och vi meddelar dig direkt när det är dags." data-en="We're aiming for beta in spring 2026. Join the waitlist and you'll be among the first to get access. We'll let you know the moment it's ready.">Vi siktar på beta under våren 2026. Skriv upp dig på väntelistan så är du bland de första att få tillgång och vi meddelar dig direkt när det är dags.</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <p class="section-label" data-sv="Häng med" data-en="Come along">Häng med</p>
+    <h2 class="section-heading" data-sv="Du behöver inte tänka på det." data-en="You don't have to think about it.">Du behöver inte tänka på det.</h2>
+    <p class="section-sub"
+        data-sv="Det kostar ingenting att prova. Skriv upp dig och var bland de första som testar."
+        data-en="It costs nothing to try. Sign up and be among the first to test it.">
+        Det kostar ingenting att prova. Skriv upp dig och var bland de första som testar.
+    </p>
+    <form class="email-form" action="https://formspree.io/f/meelkodd" method="POST">
+        <input type="email" name="email" class="email-input"
+            placeholder="din@email.se"
+            data-placeholder-sv="din@email.se"
+            data-placeholder-en="your@email.com" required>
+        <button type="submit" class="submit-btn" data-sv="Kom med tidigt" data-en="Get early access">Kom med tidigt</button>
+    </form>
+    <p class="form-note" data-sv="Ingen spam. Bara uppdateringar." data-en="No spam. Updates only.">Ingen spam. Bara uppdateringar.</p>
+</section>
+
+<footer>
+    <div class="footer-logo">Ekkies</div>
+    <div class="footer-meta">
+        <span data-sv="© 2026 Ekkies — Ett passionsprojekt av " data-en="© 2026 Ekkies — A passion project by ">© 2026 Ekkies — Ett passionsprojekt av </span><a href="https://pej.design" target="_blank">pej.design</a>
+    </div>
+</footer>
+
+<script>
+'use strict';
+
+/* ─── STICKY HEADER ─── */
+const siteHeader = document.getElementById('siteHeader');
+window.addEventListener('scroll', () => {
+    siteHeader.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+/* ─── SCROLL REVEAL ─── */
+const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ─── HERO FLOAT ─── */
+(function() {
+    const container = document.getElementById('heroFloat');
+    if (!container) return;
+    const amounts = ['7','3','10','+5','2','8','1','50','+3','6'];
+    amounts.forEach((txt, i) => {
+        const s = document.createElement('span');
+        s.textContent = txt;
+        s.style.cssText = `left:${8 + (i * 9.1) % 86}%; bottom:${10 + (i * 17) % 50}%; font-size:${1.2 + (i % 3) * 0.6}rem; animation-delay:${(i * 1.3) % 10}s; animation-duration:${10 + (i * 1.7) % 8}s;`;
+        container.appendChild(s);
+    });
+}());
+
+/* ─── CONSTANTS ─── */
+// SVG coordinate space — MUST match viewBox="0 0 800 300"
+const SVG_W = 800, SVG_H = 300;
+const PAD   = { t:40, b:16, l:8, r:8 };
+const MONTHS = 120;
+const MILE   = [12, 36, 60, 120];
+const R_IDX  = 0.07 / 12;
+const R_SAV  = 0.02 / 12;
+
+/* ─── LANGUAGE ─── */
+let lang = 'sv';
+function applyLang() {
+    document.querySelectorAll('[data-sv]').forEach(el => {
+        const t = el.dataset[lang];
+        if (!t) return;
+        if (el.tagName === 'INPUT') {
+            const k = 'placeholder' + lang[0].toUpperCase() + lang.slice(1);
+            el.placeholder = el.dataset[k] || t;
+        } else {
+            el.textContent = t;
+        }
+    });
+    document.querySelectorAll('.purchase-btn').forEach(btn => {
+        btn.dataset.name = btn.dataset['name' + lang[0].toUpperCase() + lang.slice(1)] || btn.dataset.nameSv;
+    });
+    document.documentElement.lang = lang;
+}
+document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        lang = btn.dataset.lang;
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyLang();
+    });
+});
+
+/* ─── FAQ ─── */
+document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+        const was = item.classList.contains('active');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+        if (!was) item.classList.add('active');
+    });
+});
+
+/* mode cards are display-only — no click interaction */
+
+/* ─── WAITLIST COUNTER ─── */
+// Local seed + localStorage bump (replaces deprecated countapi.xyz)
+const WAITLIST_SEED = 247;
+function getWaitlistCount() {
+    return WAITLIST_SEED + (parseInt(localStorage.getItem('ekk_wl') || '0'));
+}
+function setBadge(n) {
+    const el = document.getElementById('waitlistBadge');
+    if (!el) return;
+    const sv = `${n} personer väntar redan`;
+    const en = `${n} people already waiting`;
+    el.dataset.sv = sv; el.dataset.en = en;
+    el.textContent = lang === 'sv' ? sv : en;
+}
+setBadge(getWaitlistCount());
+function bumpWaitlist() {
+    try {
+        const bumped = parseInt(localStorage.getItem('ekk_wl') || '0') + 1;
+        localStorage.setItem('ekk_wl', bumped);
+        setBadge(getWaitlistCount());
+    } catch(e) {}
+}
+
+/* ─── FORMS ─── */
+const successMsg = document.getElementById('successMsg');
+document.querySelectorAll('form[action*="formspree"]').forEach(form => {
+    form.addEventListener('submit', async e => {
+        e.preventDefault();
+        try {
+            const res = await fetch(form.action, { method:'POST', body:new FormData(form), headers:{ Accept:'application/json' }});
+            if (res.ok) {
+                form.reset(); bumpWaitlist();
+                if (successMsg) { successMsg.classList.add('show'); setTimeout(() => successMsg.classList.remove('show'), 5000); }
+            }
+        } catch(err) { console.error(err); }
+    });
+});
+
+/* ─── SIMULATOR ─── */
+const simFeed    = document.getElementById('simFeed');
+const simEmpty   = document.getElementById('simEmpty');
+const todayEl    = document.getElementById('simToday');
+const monthEl    = document.getElementById('simMonth');
+const yearEl     = document.getElementById('simYear');
+const chartBtn   = document.getElementById('simChartBtn');
+const resetBtn   = document.getElementById('simResetBtn');
+const simBadge   = document.getElementById('simBadge');
+const slider     = document.getElementById('monthlySlider');
+const sliderVal  = document.getElementById('sliderVal');
+
+let roundUp    = 10;
+const MAX_TX   = 5;
+// Store full transaction history for recalculation when roundup changes
+let txHistory  = []; // [{price, emoji, nameSv, nameEn}]
+
+// Init data-name for each purchase button
+document.querySelectorAll('.purchase-btn').forEach(btn => {
+    btn.dataset.name = btn.dataset.nameSv;
+});
+
+function calcRoundup(price, ru) {
+    const rem = price % ru;
+    return rem === 0 ? ru : ru - rem;
+}
+
+function buildTxRow(tx, ru) {
+    const invested = calcRoundup(tx.price, ru);
+    const sv = `+${invested} kr sparad`;
+    const en = `+${invested} kr saved`;
+    const row = document.createElement('div');
+    row.className = 'sim-tx';
+    const name = lang === 'sv' ? tx.nameSv : tx.nameEn;
+    row.innerHTML = `
+        <span class="sim-tx-icon">${tx.emoji}</span>
+        <span class="sim-tx-name">${name}</span>
+        <span class="sim-tx-purchase">−${tx.price} kr</span>
+        <span class="sim-tx-action save" data-sv="${sv}" data-en="${en}">${lang === 'sv' ? sv : en}</span>
+    `;
+    return row;
+}
+
+function rebuildFeed() {
+    simFeed.innerHTML = '';
+    if (txHistory.length === 0) {
+        simFeed.appendChild(simEmpty);
+        simEmpty.style.display = '';
+        return;
+    }
+    const visible = txHistory.slice(-MAX_TX).reverse();
+    visible.forEach(tx => simFeed.appendChild(buildTxRow(tx, roundUp)));
+}
+
+function getTotalFromHistory() {
+    return txHistory.reduce((sum, tx) => sum + calcRoundup(tx.price, roundUp), 0);
+}
+
+function popEl(el) {
+    el.classList.remove('pop');
+    void el.offsetWidth;
+    el.classList.add('pop');
+}
+
+function refreshTotals() {
+    const total = getTotalFromHistory();
+    todayEl.textContent = `${total} kr`;
+    monthEl.textContent = `${Math.round(total * 30)} kr`;
+    yearEl.textContent  = `${Math.round(total * 365)} kr`;
+    popEl(todayEl); popEl(monthEl); popEl(yearEl);
+    chartBtn.classList.toggle('visible', total > 0);
+}
+
+document.querySelectorAll('.sim-roundup-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.sim-roundup-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        roundUp = parseInt(btn.dataset.amount);
+        // Recalculate existing feed without resetting history
+        rebuildFeed();
+        refreshTotals();
+    });
+});
+
+document.querySelectorAll('.purchase-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const price = parseInt(btn.dataset.price);
+        txHistory.push({
+            price,
+            emoji:  btn.dataset.emoji,
+            nameSv: btn.dataset.nameSv,
+            nameEn: btn.dataset.nameEn || btn.dataset.nameSv,
+        });
+
+        btn.classList.add('pressed');
+        setTimeout(() => btn.classList.remove('pressed'), 280);
+
+        rebuildFeed();
+        refreshTotals();
+    });
+});
+
+resetBtn.addEventListener('click', () => {
+    txHistory = [];
+    simFeed.innerHTML = '';
+    simFeed.appendChild(simEmpty);
+    simEmpty.style.display = '';
+    todayEl.textContent = '0 kr'; monthEl.textContent = '0 kr'; yearEl.textContent = '0 kr';
+    chartBtn.classList.remove('visible');
+    simBadge.classList.remove('visible');
+    slider.value = 800; sliderVal.textContent = '800 kr';
+    drawChart(800);
+});
+
+chartBtn.addEventListener('click', () => {
+    const total   = getTotalFromHistory();
+    const monthly = Math.min(2000, Math.max(100, Math.round(total * 30)));
+    slider.value = monthly;
+    sliderVal.textContent = `${monthly} kr`;
+    simBadge.classList.add('visible');
+    drawChart(monthly);
+    document.querySelector('.growth-section').scrollIntoView({ behavior: 'smooth' });
+});
+
+/* ─── PHONE WIDGET ─── */
+(function() {
+    function updateWidget() {
+        const now  = new Date();
+        const h    = String(now.getHours()).padStart(2,'0');
+        const m    = String(now.getMinutes()).padStart(2,'0');
+        const el   = document.getElementById('phoneTime');
+        if (el) el.textContent = `${h}:${m}`;
+
+        // Days until payday (25th)
+        const day  = now.getDate();
+        const payday = 25;
+        let daysLeft;
+        if (day < payday) {
+            daysLeft = payday - day;
+        } else {
+            // Past 25th — next month's 25th
+            const next = new Date(now.getFullYear(), now.getMonth() + 1, payday);
+            daysLeft = Math.ceil((next - now) / 86400000);
+        }
+
+        const daysEl = document.getElementById('widgetDays');
+        if (daysEl) daysEl.textContent = daysLeft;
+
+        // Progress bar — percent of month spent (since last payday)
+        const totalDays = day < payday ? (payday - 1) : (payday + 6); // ~month length approx
+        const daysSincePayday = day < payday ? (day + (new Date(now.getFullYear(), now.getMonth(), 0).getDate() - payday)) : (day - payday);
+        const pct = Math.min(95, Math.round((daysSincePayday / 30) * 100));
+        const fill = document.getElementById('widgetProgress');
+        if (fill) fill.style.width = `${Math.max(5, pct)}%`;
+
+        // Remaining budget — fictional 6000kr monthly budget
+        const BUDGET = 6000;
+        const dailyRate = BUDGET / 30;
+        const spent = Math.round(dailyRate * (30 - daysLeft));
+        const remaining = Math.max(0, BUDGET - spent);
+        const rEl = document.getElementById('widgetRemaining');
+        if (rEl) rEl.textContent = `${remaining.toLocaleString('sv-SE')} kr`;
+
+        const spentEl = document.getElementById('widgetSpent');
+        if (spentEl) spentEl.textContent = `${Math.round(dailyRate * (day < payday ? (day - 1) : (day - payday))) % 800 + 120} kr`;
+
+        // Payday date label
+        const months_sv = ['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
+        const targetMonth = day < payday ? now.getMonth() : (now.getMonth() + 1) % 12;
+        const pdEl = document.getElementById('widgetPaydayDate');
+        if (pdEl) pdEl.textContent = `25 ${months_sv[targetMonth]}`;
+    }
+    updateWidget();
+    setInterval(updateWidget, 30000);
+}());
+
+/* ─── CHART ─── */
+let idxData = null, savData = null;
+
+function fv(monthly, rate) {
+    return Array.from({ length: MONTHS }, (_, i) => {
+        const n = i + 1;
+        return Math.round(monthly * ((Math.pow(1 + rate, n) - 1) / rate) * (1 + rate));
+    });
+}
+
+function xOf(m)      { return PAD.l + (m / MONTHS) * (SVG_W - PAD.l - PAD.r); }
+function yOf(v, mx)  { const ch = SVG_H - PAD.t - PAD.b; return PAD.t + ch - (v / mx) * ch; }
+function fmtShort(n) { return n >= 1e6 ? `${(n/1e6).toFixed(1)} mkr` : n >= 1e3 ? `${Math.round(n/1e3)} tkr` : `${n} kr`; }
+function fmtFull(n)  { return `${Math.round(n).toLocaleString('sv-SE')} kr`; }
+
+function buildPath(data, mx) {
+    return data.map((v, i) => `${i === 0 ? 'M' : 'L'}${xOf(i+1).toFixed(1)},${yOf(v, mx).toFixed(1)}`).join(' ');
+}
+function buildArea(data, mx) {
+    const base = (PAD.t + SVG_H - PAD.t - PAD.b).toFixed(1);
+    return `${buildPath(data, mx)} L${xOf(MONTHS).toFixed(1)},${base} L${xOf(1).toFixed(1)},${base} Z`;
+}
+
+function drawChart(monthly) {
+    idxData = fv(monthly, R_IDX);
+    savData = fv(monthly, R_SAV); // keep for now, not drawn
+    const mx    = idxData[MONTHS - 1] * 1.06;
+    const steps = 4;
+
+    // Linear contribution curve: month * monthly
+    const contribData = Array.from({ length: MONTHS }, (_, i) => (i + 1) * monthly);
+
+    /* grid */
+    document.getElementById('chartGrid').innerHTML = Array.from({ length: steps + 1 }, (_, i) => {
+        const y = yOf((mx / steps) * i, mx).toFixed(1);
+        return `<line x1="${PAD.l}" y1="${y}" x2="${SVG_W - PAD.r}" y2="${y}" stroke="#EDE9E3" stroke-width="1"/>`;
+    }).join('');
+
+    /* contribution area (amber fill under straight line) */
+    const baseY = (SVG_H - PAD.b).toFixed(1);
+    const contribPath = contribData.map((v, i) => `${i === 0 ? 'M' : 'L'}${xOf(i+1).toFixed(1)},${yOf(v, mx).toFixed(1)}`).join(' ');
+    document.getElementById('pathContrib').setAttribute('d', `${contribPath} L${xOf(MONTHS).toFixed(1)},${baseY} L${xOf(1).toFixed(1)},${baseY} Z`);
+    document.getElementById('pathContribLine').setAttribute('d', contribPath);
+
+    /* green area above contrib line — compound gain area */
+    const gainArea = idxData.map((v, i) => `${i === 0 ? 'M' : 'L'}${xOf(i+1).toFixed(1)},${yOf(v, mx).toFixed(1)}`).join(' ')
+        + ' ' + contribData.slice().reverse().map((v, i) => `L${xOf(MONTHS - i).toFixed(1)},${yOf(v, mx).toFixed(1)}`).join(' ') + ' Z';
+    document.getElementById('pathArea').setAttribute('d', gainArea);
+
+    /* index fund main line — animate draw */
+    const pi = document.getElementById('pathIdx');
+    pi.setAttribute('d', contribData.map((v, i) => `${i === 0 ? 'M' : 'L'}${xOf(i+1).toFixed(1)},${yOf(idxData[i], mx).toFixed(1)}`).join(' '));
+    pi.style.strokeDasharray  = '';
+    pi.style.strokeDashoffset = '';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+        const len = pi.getTotalLength();
+        if (len > 0) {
+            pi.style.strokeDasharray  = `${len}`;
+            pi.style.strokeDashoffset = `${len}`;
+            pi.style.transition = 'none';
+            requestAnimationFrame(() => {
+                pi.style.transition       = 'stroke-dashoffset 1.8s cubic-bezier(0.4,0,0.2,1)';
+                pi.style.strokeDashoffset = '0';
+            });
+        }
+    }));
+
+    /* milestone dots */
+    document.getElementById('chartDots').innerHTML = MILE.map(m =>
+        `<circle cx="${xOf(m).toFixed(1)}" cy="${yOf(idxData[m-1], mx).toFixed(1)}" r="4" fill="white" stroke="#1C3D2E" stroke-width="2" opacity="0.8"/>`
+    ).join('');
+
+    /* y-axis labels */
+    const old = document.getElementById('yAxis');
+    if (old) old.remove();
+    const yg = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    yg.id = 'yAxis';
+    Array.from({ length: steps + 1 }, (_, i) => {
+        const v = (mx / steps) * i;
+        const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        t.setAttribute('x', PAD.l + 2);
+        t.setAttribute('y', (yOf(v, mx) - 4).toFixed(1));
+        t.setAttribute('fill', '#8A8A8A');
+        t.setAttribute('font-size', '11');
+        t.setAttribute('font-family', 'DM Sans, sans-serif');
+        t.textContent = fmtShort(v);
+        yg.appendChild(t);
+    });
+    document.getElementById('growthChart').appendChild(yg);
+
+    refreshCallouts(monthly);
+}
+
+function refreshCallouts(monthly) {
+    const mo  = monthly || parseInt(slider.value);
+    const idx = idxData || fv(mo, R_IDX);
+    const totalContrib = mo * MONTHS;
+    const totalValue   = idx[MONTHS - 1];
+    const gain         = totalValue - totalContrib;
+    const eC  = document.getElementById('cContrib');
+    const e10 = document.getElementById('c10');
+    const eG  = document.getElementById('cGain');
+    if (eC)  eC.textContent  = fmtFull(totalContrib);
+    if (e10) e10.textContent = fmtFull(totalValue);
+    if (eG)  eG.textContent  = '+' + fmtFull(gain);
+}
+
+/* crosshair + tooltip */
+const chartSvg  = document.getElementById('growthChart');
+const chartWrap = document.getElementById('chartWrap');
+const tip       = document.getElementById('chartTip');
+const cLine     = document.getElementById('cLine');
+const cDotI     = document.getElementById('cDotI');
+const cDotC     = document.getElementById('cDotC');
+
+function monthFromClientX(cx) {
+    const r    = chartSvg.getBoundingClientRect();
+    const svgX = (cx - r.left) / r.width * SVG_W;
+    const frac = (svgX - PAD.l) / (SVG_W - PAD.l - PAD.r);
+    return Math.round(Math.max(1, Math.min(MONTHS, frac * MONTHS)));
+}
+
+function showTip(clientX) {
+    if (!idxData) return;
+    const monthly = parseInt(slider.value);
+    const m  = monthFromClientX(clientX);
+    const mx = idxData[MONTHS - 1] * 1.06;
+    const cx = xOf(m);
+    const yi = yOf(idxData[m - 1], mx);
+    const contrib = m * monthly;
+    const yc = yOf(contrib, mx);
+
+    cLine.setAttribute('x1', cx); cLine.setAttribute('x2', cx);
+    cLine.setAttribute('y1', PAD.t); cLine.setAttribute('y2', SVG_H - PAD.b);
+    cLine.setAttribute('opacity', '0.5');
+    cDotI.setAttribute('cx', cx); cDotI.setAttribute('cy', yi); cDotI.setAttribute('opacity', '1');
+    cDotC.setAttribute('cx', cx); cDotC.setAttribute('cy', yc); cDotC.setAttribute('opacity', '1');
+
+    const yr  = Math.ceil(m / 12);
+    const mo  = m % 12 || 12;
+    const hdr = lang === 'sv' ? `År ${yr}, månad ${mo}` : `Year ${yr}, month ${mo}`;
+    const il  = lang === 'sv' ? 'Värde' : 'Value';
+    const cl  = lang === 'sv' ? 'Insatt' : 'Invested';
+    const gain = idxData[m-1] - contrib;
+    const gl  = lang === 'sv' ? `Vinst: +${fmtFull(gain)}` : `Gain: +${fmtFull(gain)}`;
+
+    tip.innerHTML = `<b>${hdr}</b><span class="tip-i">${il}: ${fmtFull(idxData[m-1])}</span><br><span class="tip-s">${cl}: ${fmtFull(contrib)} · ${gl}</span>`;
+
+    const svgRect  = chartSvg.getBoundingClientRect();
+    const wrapRect = chartWrap.getBoundingClientRect();
+    const pctX = (cx - PAD.l) / (SVG_W - PAD.l - PAD.r);
+    const pctY = yi / SVG_H;
+    const tipW = 220;
+    const rawX = (svgRect.left - wrapRect.left) + pctX * svgRect.width;
+    const rawY = (svgRect.top  - wrapRect.top)  + pctY * svgRect.height;
+    tip.style.left      = `${Math.min(wrapRect.width - tipW - 4, Math.max(4, rawX - tipW / 2))}px`;
+    tip.style.top       = `${rawY}px`;
+    tip.style.transform = 'translateY(calc(-100% - 8px))';
+    tip.classList.add('on');
+}
+function hideTip() {
+    cLine.setAttribute('opacity','0');
+    cDotI.setAttribute('opacity','0');
+    cDotC.setAttribute('opacity','0');
+    tip.classList.remove('on');
+}
+chartSvg.addEventListener('mousemove',  e => showTip(e.clientX));
+chartSvg.addEventListener('mouseleave', hideTip);
+chartSvg.addEventListener('touchmove',  e => { e.preventDefault(); showTip(e.touches[0].clientX); }, { passive:false });
+chartSvg.addEventListener('touchend',   hideTip);
+
+/* slider */
+let sliderTimer;
+slider.addEventListener('input', function() {
+    sliderVal.textContent = `${this.value} kr`;
+    simBadge.classList.remove('visible');
+    clearTimeout(sliderTimer);
+    sliderTimer = setTimeout(() => drawChart(parseInt(this.value)), 60);
+});
+
+drawChart(800);
+</script>
+</body>
+</html>
